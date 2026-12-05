@@ -90,7 +90,7 @@ export default async function ServicePage({
 
           <div className="flex flex-col items-start gap-5">
             <IconBadge icon={Icon} size="lg" />
-            <h1 className="text-balance text-4xl sm:text-5xl">{s.title}</h1>
+            <h1 className="text-balance text-3xl sm:text-4xl lg:text-5xl">{s.title}</h1>
             <p className="max-w-2xl text-pretty text-lg text-ink-soft">{s.description}</p>
             <div className="flex flex-wrap gap-3">
               <Button href={waLink(s.title)} target="_blank" rel="noopener" size="lg">

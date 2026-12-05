@@ -69,7 +69,7 @@ export function Hero() {
 
             <motion.h1
               variants={item}
-              className="text-balance text-4xl leading-[1.15] sm:text-5xl"
+              className="text-balance text-3xl leading-[1.15] sm:text-4xl lg:text-5xl"
             >
               كل اللي يحتاجه بيتك من دهانات وترميمات…{" "}
               <span className="text-brand-deep">تحت سقف واحد</span>
