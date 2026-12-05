@@ -127,7 +127,7 @@ export function Hero() {
             <BeforeAfter
               beforeSrc="/hero-before.jpg"
               afterSrc="/hero-after.jpg"
-              alt="غرفة قبل وبعد أعمال الدهان والترميم"
+              alt="صالة سكنية قبل وبعد أعمال الترميم والدهان"
               ratio={4 / 5}
               priority
               className="w-full"
