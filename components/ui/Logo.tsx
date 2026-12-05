@@ -2,8 +2,8 @@ import { cn } from "@/lib/cn";
 import { site } from "@/content/site";
 
 /**
- * Brand lockup. The mark is a paint roller whose three falling paint
- * strokes echo the teeth of the letter "س" (السيد) — built in SVG, not a bitmap.
+ * Brand lockup. The mark is a house paired with a service gear — "home
+ * technical services" — in the two brand blues, built in SVG (crisp at any size).
  */
 export function Logo({
   showText = true,
@@ -33,38 +33,30 @@ export function Logo({
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 40 40"
+      viewBox="0 0 24 24"
       className={className}
       role="img"
       aria-hidden="true"
       fill="none"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
     >
-      {/* roller cylinder */}
-      <rect x="6" y="9" width="22" height="9" rx="4.5" fill="#2e7cf6" />
-      {/* handle arm + grip */}
-      <path
-        d="M28 13.5h5V6"
-        stroke="#0e1a2b"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path d="M30.5 6h4.5" stroke="#0e1a2b" strokeWidth="2.6" strokeLinecap="round" />
-      {/* three paint strokes = teeth of "س" */}
-      <path
-        d="M11 18v10M17 18v6M23 18v10"
-        stroke="#2e7cf6"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-      />
-      {/* baseline bowl to settle the seen shape */}
-      <path
-        d="M11 28h12a3 3 0 0 0 3-3"
-        stroke="#1e4fb0"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      {/* house — deep brand blue */}
+      <g stroke="#1e4fb0">
+        <path d="M9 21v-6a2 2 0 0 1 2 -2h1.6" />
+        <path d="M20 11l-8 -8l-9 9h2v7a2 2 0 0 0 2 2h4.159" />
+      </g>
+      {/* service gear — bright brand blue */}
+      <g stroke="#2e7cf6">
+        <path d="M18 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+        <path d="M18 14.5v1.5" />
+        <path d="M18 20v1.5" />
+        <path d="M21.032 16.25l-1.299 .75" />
+        <path d="M16.27 19l-1.3 .75" />
+        <path d="M14.97 16.25l1.3 .75" />
+        <path d="M19.733 19l1.3 .75" />
+      </g>
     </svg>
   );
 }
