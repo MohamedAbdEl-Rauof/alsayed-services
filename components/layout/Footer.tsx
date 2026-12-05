@@ -5,7 +5,7 @@ import { Logo } from "@/components/ui/Logo";
 import { site } from "@/content/site";
 import { services } from "@/content/services";
 import { coverage } from "@/content/districts";
-import { waLink, telPrimary } from "@/lib/waLink";
+import { waLink, waLinkSecondary, telPrimary, telSecondary } from "@/lib/waLink";
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -99,26 +99,32 @@ export function Footer() {
           <div>
             <h3 className="text-sm font-bold text-ink">تواصل</h3>
             <ul className="mt-4 space-y-3 text-sm text-ink-soft">
-              <li>
-                <a
-                  href={telPrimary}
-                  dir="ltr"
-                  className="nums inline-flex items-center gap-2 transition-colors hover:text-brand"
-                >
-                  <Phone className="size-4 text-brand" aria-hidden />
-                  {site.phones.primary.display}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`tel:${site.phones.secondary.tel}`}
-                  dir="ltr"
-                  className="nums inline-flex items-center gap-2 transition-colors hover:text-brand"
-                >
-                  <Phone className="size-4 text-brand" aria-hidden />
-                  {site.phones.secondary.display}
-                </a>
-              </li>
+              {[
+                { display: site.phones.primary.display, tel: telPrimary, wa: waLink() },
+                { display: site.phones.secondary.display, tel: telSecondary, wa: waLinkSecondary() },
+              ].map((n) => (
+                <li key={n.display} className="flex items-center gap-3">
+                  <span className="nums" dir="ltr">
+                    {n.display}
+                  </span>
+                  <a
+                    href={n.tel}
+                    aria-label={`اتصال ${n.display}`}
+                    className="text-brand transition-colors hover:text-brand-deep"
+                  >
+                    <Phone className="size-4" aria-hidden />
+                  </a>
+                  <a
+                    href={n.wa}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={`واتساب ${n.display}`}
+                    className="text-brand transition-colors hover:text-brand-deep"
+                  >
+                    <MessageCircle className="size-4" aria-hidden />
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
