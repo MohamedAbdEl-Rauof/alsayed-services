@@ -5,7 +5,6 @@
 type EventName =
   | "cta_whatsapp"
   | "cta_call"
-  | "lead_submit"
   | "service_view"
   | "gallery_open";
 

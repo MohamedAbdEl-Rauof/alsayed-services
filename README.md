@@ -40,8 +40,8 @@ WhatsApp links are built by `lib/waLink.ts` from the primary number in `site.ts`
 - `components/home` — the page sections · `components/ui` — Button, Card, BeforeAfter, etc.
 
 ## What's stubbed (hand-off checklist)
-- **Lead delivery** — `app/api/lead/route.ts` validates + logs only. Wire to WhatsApp Business
-  API / email / CRM (see the `TODO`).
+- **Contact** — the site has no lead form; visitors reach the business directly via WhatsApp and
+  phone (`content/site.ts`). No backend needed.
 - **Photos** — Unsplash placeholders; replace per `public/README.md`.
 - **Reviews** — sample testimonials + `aggregateRating` placeholder in `app/layout.tsx`.
 - **Social links** — Instagram / TikTok are `#` in `content/site.ts`.
@@ -50,4 +50,4 @@ WhatsApp links are built by `lib/waLink.ts` from the primary number in `site.ts`
 - **Domain** — update `site.url` for correct canonical / sitemap / OG URLs.
 
 ## Deploy
-Target: Vercel. Static home + service pages (SSG), `/api/lead` runs on-demand.
+Target: Vercel. Fully static — home + service pages prerender (SSG); no server routes.

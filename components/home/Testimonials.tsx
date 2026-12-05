@@ -10,7 +10,7 @@ function Stars({ rating }: { rating: number }) {
       {Array.from({ length: 5 }).map((_, i) => (
         <Star
           key={i}
-          className={i < rating ? "size-4 fill-accent text-accent" : "size-4 text-hairline"}
+          className={i < rating ? "size-4 fill-brand text-brand" : "size-4 text-hairline"}
           aria-hidden
         />
       ))}

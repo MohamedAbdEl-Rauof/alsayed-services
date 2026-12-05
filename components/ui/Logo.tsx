@@ -60,7 +60,7 @@ export function LogoMark({ className }: { className?: string }) {
       {/* baseline bowl to settle the seen shape */}
       <path
         d="M11 28h12a3 3 0 0 0 3-3"
-        stroke="#ff7a1a"
+        stroke="#1e4fb0"
         strokeWidth="2.6"
         strokeLinecap="round"
         strokeLinejoin="round"

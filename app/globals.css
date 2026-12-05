@@ -13,8 +13,10 @@
   --color-brand: #2e7cf6;
   --color-brand-deep: #1e4fb0;
   --color-brand-tint: #eaf2ff;
-  --color-accent: #ff7a1a;
-  --color-accent-deep: #e0610a;
+  /* CTA emphasis — a deeper shade of the brand blue (monochrome system).
+     White text on these passes WCAG AA (~7:1). */
+  --color-accent: #1e4fb0;
+  --color-accent-deep: #15357a;
   --color-danger: #c81e1e;
   --color-hairline: #e6eaf0;
 
