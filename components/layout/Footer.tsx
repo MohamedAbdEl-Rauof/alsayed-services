@@ -7,24 +7,6 @@ import { services } from "@/content/services";
 import { coverage } from "@/content/districts";
 import { waLink, waLinkSecondary, telPrimary, telSecondary } from "@/lib/waLink";
 
-function InstagramIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden>
-      <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="2" />
-      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="2" />
-      <circle cx="17.5" cy="6.5" r="1.3" fill="currentColor" />
-    </svg>
-  );
-}
-
-function TikTokIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
-      <path d="M16.5 3c.3 2.1 1.5 3.6 3.5 3.9v2.4c-1.3.1-2.5-.3-3.6-1v5.3c0 3.3-2.4 5.4-5.3 5.4-2.8 0-4.9-2-4.9-4.7 0-2.8 2.2-4.8 5-4.6v2.5c-.4-.1-.8-.2-1.2-.1-1.1.1-1.9 1-1.8 2.2.1 1.1 1 1.9 2.1 1.8 1.2 0 2-.9 2-2.3V3h2.9z" />
-    </svg>
-  );
-}
-
 export function Footer() {
   const year = new Date().getFullYear();
   return (
@@ -47,20 +29,6 @@ export function Footer() {
                 className="inline-flex size-10 items-center justify-center rounded-xl border border-hairline bg-white text-brand transition-colors hover:border-brand/40"
               >
                 <MessageCircle className="size-5" aria-hidden />
-              </a>
-              <a
-                href={site.social.instagram}
-                aria-label="إنستغرام"
-                className="inline-flex size-10 items-center justify-center rounded-xl border border-hairline bg-white text-brand transition-colors hover:border-brand/40"
-              >
-                <InstagramIcon className="size-5" />
-              </a>
-              <a
-                href={site.social.tiktok}
-                aria-label="تيك توك"
-                className="inline-flex size-10 items-center justify-center rounded-xl border border-hairline bg-white text-brand transition-colors hover:border-brand/40"
-              >
-                <TikTokIcon className="size-5" />
               </a>
             </div>
           </div>
