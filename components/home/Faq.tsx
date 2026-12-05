@@ -31,7 +31,7 @@ export function Faq() {
     <Section
       id="faq"
       eyebrow="الأسئلة الشائعة"
-      title="إجابات على أكثر ما يسألنا عنه عملاؤنا"
+      title="إجابات على أكثر الأسئلة اللي توصلنا"
       align="center"
     >
       <FaqJsonLd />

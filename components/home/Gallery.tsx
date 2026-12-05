@@ -28,7 +28,7 @@ export function Gallery() {
       surface
       eyebrow="أعمالنا"
       title="شوف الفرق بنفسك"
-      subtitle="نماذج من تنفيذنا — بعض الصور بخاصية «قبل وبعد»، اسحب لترى التحوّل."
+      subtitle="نماذج من شغلنا — بعض الصور فيها «قبل وبعد»، اسحب وشوف الفرق."
     >
       {/* Filters */}
       <div className="mb-8 flex flex-wrap justify-center gap-2">

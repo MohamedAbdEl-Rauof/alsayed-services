@@ -11,8 +11,8 @@ export function Coverage() {
       id="coverage"
       surface
       eyebrow="مناطق الخدمة"
-      title="نصل إلى حيّك في مكة وجدة"
-      subtitle="نغطي أغلب أحياء المدينتين. لم تجد حيّك؟ تواصل معنا ونرتب لك المعاينة."
+      title="نوصل لحيّك في مكة وجدة"
+      subtitle="نغطي أغلب أحياء المدينتين. ما لقيت حيّك؟ كلّمنا ونرتب لك المعاينة."
     >
       <div className="grid gap-6 lg:grid-cols-2">
         {coverage.map((c, i) => (

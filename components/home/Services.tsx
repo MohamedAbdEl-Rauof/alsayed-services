@@ -12,8 +12,8 @@ export function Services() {
     <Section
       id="services"
       eyebrow="خدماتنا"
-      title="كل ما يحتاجه بيتك من تخصص واحد"
-      subtitle="ثمان خدمات أساسية ننفّذها بأنفسنا بمعايير تشطيب عالية، بدون وسطاء."
+      title="كل اللي يحتاجه بيتك من مكان واحد"
+      subtitle="ثمان خدمات أساسية نسوّيها بأنفسنا بتشطيب عالي، وبدون وسطاء."
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {services.map((s, i) => {

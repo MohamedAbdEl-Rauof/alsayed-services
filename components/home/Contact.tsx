@@ -10,7 +10,7 @@ export function Contact() {
       id="contact"
       eyebrow="تواصل معنا"
       title="تواصل معنا مباشرة"
-      subtitle="راسلنا على واتساب أو اتصل بنا — نرد بسرعة ونرتّب لك معاينة مجانية."
+      subtitle="كلّمنا على واتساب أو اتصل فينا — نرد بسرعة ونرتب لك معاينة مجانية."
     >
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
         {/* Contact methods (start = right in RTL) */}

@@ -113,7 +113,7 @@ export default async function ServicePage({
             </p>
           </div>
           <Card className="h-fit">
-            <h3 className="text-lg font-bold">ماذا يشمل العمل</h3>
+            <h3 className="text-lg font-bold">وش يشمل الشغل</h3>
             <ul className="mt-4 space-y-3">
               {s.bullets.map((b) => (
                 <li key={b} className="flex items-start gap-2.5">

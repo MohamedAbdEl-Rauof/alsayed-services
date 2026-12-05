@@ -16,7 +16,7 @@ export function FinalCta() {
               جاهزين نبدأ شغل بيتك اليوم؟
             </h2>
             <p className="text-pretty text-lg text-ink-soft">
-              معاينة مجانية وعرض سعر واضح خلال وقت قصير. تواصل معنا الآن واترك الباقي علينا.
+              معاينة مجانية وعرض سعر واضح بأسرع وقت. كلّمنا الحين والباقي علينا.
             </p>
             <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
               <Button href={waLink()} target="_blank" rel="noopener" size="lg">

@@ -71,7 +71,7 @@ export function Hero() {
               variants={item}
               className="text-balance text-4xl leading-[1.15] sm:text-5xl"
             >
-              كل احتياجات منزلك من دهانات وترميمات…{" "}
+              كل اللي يحتاجه بيتك من دهانات وترميمات…{" "}
               <span className="text-brand-deep">تحت سقف واحد</span>
             </motion.h1>
 
@@ -79,8 +79,8 @@ export function Hero() {
               variants={item}
               className="max-w-xl text-pretty text-lg text-ink-soft"
             >
-              فريق واحد موثوق يتكفّل بكل أعمال بيتك — من الدهان والسيراميك إلى الكهرباء
-              والسباكة والعزل. معاينة مجانية بالموقع وعرض سعر مكتوب وواضح قبل أن نبدأ.
+              فريق واحد تثق فيه يتكفّل بكل شغل بيتك — من الدهان والسيراميك إلى الكهرباء
+              والسباكة والعزل. معاينة مجانية بالموقع وعرض سعر مكتوب وواضح قبل ما نبدأ.
             </motion.p>
 
             <motion.div variants={item} className="flex flex-wrap items-center gap-3">
