@@ -15,8 +15,6 @@ export const site = {
   cities: ["مكة المكرمة", "جدة"],
   citiesEn: ["Mecca", "Jeddah"],
 
-  hours: "يومياً من 8 صباحاً حتى 10 مساءً",
-  hoursSchema: "Mo-Su 08:00-22:00",
   priceRange: "﷼﷼",
 
   phones: {

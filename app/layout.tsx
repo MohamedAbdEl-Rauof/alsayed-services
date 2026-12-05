@@ -73,20 +73,6 @@ function LocalBusinessJsonLd() {
       addressCountry: "SA",
       addressRegion: "مكة المكرمة",
     },
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
-      ],
-      opens: "08:00",
-      closes: "22:00",
-    },
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: "4.9",

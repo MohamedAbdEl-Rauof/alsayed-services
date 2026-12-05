@@ -27,7 +27,7 @@ pnpm blur         # regenerate blurDataURL map (lib/placeholders.ts)
 
 ## Editing content (no CMS)
 All copy lives as typed objects in `content/`:
-- `site.ts` — brand name, tagline, **phone numbers**, hours, cities, map pin (single source of truth)
+- `site.ts` — brand name, tagline, **phone numbers**, cities, map pin (single source of truth)
 - `services.ts` — 8 services (titles, descriptions, bullets) → power the grid + `/services/[slug]` pages
 - `districts.ts` — coverage chips · `faq.ts` · `testimonials.ts` · `gallery.ts`
 

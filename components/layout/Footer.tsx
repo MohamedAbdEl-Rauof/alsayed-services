@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MessageCircle, Phone, Clock, MapPin } from "lucide-react";
+import { MessageCircle, Phone, MapPin } from "lucide-react";
 import { Container } from "./Container";
 import { Logo } from "@/components/ui/Logo";
 import { site } from "@/content/site";
@@ -118,10 +118,6 @@ export function Footer() {
                   <Phone className="size-4 text-brand" aria-hidden />
                   {site.phones.secondary.display}
                 </a>
-              </li>
-              <li className="flex items-center gap-2">
-                <Clock className="size-4 text-brand" aria-hidden />
-                {site.hours}
               </li>
             </ul>
           </div>

@@ -1,4 +1,4 @@
-import { Phone, MessageCircle, Clock, MapPin } from "lucide-react";
+import { Phone, MessageCircle, MapPin } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/content/site";
@@ -65,12 +65,6 @@ export function Contact() {
                 </span>
               </span>
             </a>
-          </div>
-
-          {/* Hours */}
-          <div className="flex items-center gap-3 rounded-2xl border border-hairline bg-surface p-5">
-            <Clock className="size-5 text-brand" aria-hidden />
-            <span className="font-medium">{site.hours}</span>
           </div>
         </div>
 
