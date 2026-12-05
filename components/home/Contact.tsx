@@ -1,4 +1,4 @@
-import { Phone, MessageCircle, MapPin } from "lucide-react";
+import { Phone, MessageCircle } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/content/site";
@@ -18,10 +18,8 @@ export function Contact() {
       title="تواصل معنا مباشرة"
       subtitle="كل الأرقام متاحة على واتساب والاتصال — كلّمنا ونرتب لك معاينة مجانية."
     >
-      <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-        {/* Contact methods (start = right in RTL) */}
-        <div className="flex flex-col gap-4">
-          {lines.map((line) => (
+      <div className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-2">
+        {lines.map((line) => (
             <div
               key={line.display}
               className="rounded-2xl border border-hairline bg-white p-6 shadow-soft-sm"
@@ -46,22 +44,7 @@ export function Contact() {
                 </Button>
               </div>
             </div>
-          ))}
-        </div>
-
-        {/* Service-area map (end = left in RTL) */}
-        <div className="relative overflow-hidden rounded-2xl border border-hairline">
-          <div className="flex items-center gap-2 border-b border-hairline bg-white px-4 py-3 text-sm font-semibold">
-            <MapPin className="size-4 text-brand" aria-hidden /> نخدم مكة المكرمة وجدة
-          </div>
-          <iframe
-            title="نطاق الخدمة: مكة المكرمة وجدة"
-            src={`https://www.google.com/maps?q=${site.mapQuery}&z=9&output=embed`}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="h-full min-h-[22rem] w-full"
-          />
-        </div>
+        ))}
       </div>
     </Section>
   );
