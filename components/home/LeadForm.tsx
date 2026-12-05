@@ -108,7 +108,7 @@ export function LeadForm() {
             <form ref={formRef} onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
               <div>
                 <label htmlFor="name" className="mb-1.5 block text-sm font-semibold">
-                  الاسم <span className="text-accent">*</span>
+                  الاسم <span className="text-danger">*</span>
                 </label>
                 <input
                   id="name"
@@ -118,10 +118,10 @@ export function LeadForm() {
                   placeholder="اسمك الكريم"
                   aria-invalid={!!errors.name}
                   aria-describedby={errors.name ? "name-err" : undefined}
-                  className={cn(fieldBase, errors.name ? "border-accent" : "border-hairline")}
+                  className={cn(fieldBase, errors.name ? "border-danger" : "border-hairline")}
                 />
                 {errors.name && (
-                  <p id="name-err" role="alert" className="mt-1.5 text-sm text-accent-deep">
+                  <p id="name-err" role="alert" className="mt-1.5 text-sm text-danger">
                     {errors.name}
                   </p>
                 )}
@@ -129,7 +129,7 @@ export function LeadForm() {
 
               <div>
                 <label htmlFor="phone" className="mb-1.5 block text-sm font-semibold">
-                  رقم الجوال <span className="text-accent">*</span>
+                  رقم الجوال <span className="text-danger">*</span>
                 </label>
                 <input
                   id="phone"
@@ -144,11 +144,11 @@ export function LeadForm() {
                   className={cn(
                     fieldBase,
                     "text-start",
-                    errors.phone ? "border-accent" : "border-hairline"
+                    errors.phone ? "border-danger" : "border-hairline"
                   )}
                 />
                 {errors.phone && (
-                  <p id="phone-err" role="alert" className="mt-1.5 text-sm text-accent-deep">
+                  <p id="phone-err" role="alert" className="mt-1.5 text-sm text-danger">
                     {errors.phone}
                   </p>
                 )}
@@ -201,7 +201,7 @@ export function LeadForm() {
               </div>
 
               {status === "error" && (
-                <p role="alert" className="text-sm text-accent-deep">
+                <p role="alert" className="text-sm text-danger">
                   تعذّر إرسال الطلب. حاول مرة أخرى أو راسلنا على واتساب.
                 </p>
               )}

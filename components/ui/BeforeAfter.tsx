@@ -87,10 +87,10 @@ export function BeforeAfter({
         className="object-cover"
       />
 
-      {/* BEFORE (clipped to the left of the divider) */}
+      {/* BEFORE (clipped to the right of the divider — the RTL "start" side) */}
       <div
         className="absolute inset-0"
-        style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
+        style={{ clipPath: `inset(0 0 0 ${pos}%)` }}
         aria-hidden
       >
         <Image
@@ -98,17 +98,18 @@ export function BeforeAfter({
           alt=""
           fill
           sizes={sizes}
+          priority={priority}
           placeholder="blur"
           blurDataURL={getBlur(beforeSrc)}
           className="object-cover"
         />
       </div>
 
-      {/* Labels */}
+      {/* Labels — "before" on the right (RTL start), "after" on the left */}
       <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-ink/75 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
         قبل
       </span>
-      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">
+      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-brand-deep px-3 py-1 text-xs font-semibold text-white">
         بعد
       </span>
 

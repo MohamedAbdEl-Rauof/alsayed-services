@@ -138,7 +138,7 @@ export default async function ServicePage({
                   <Card interactive className="flex h-full flex-col gap-3">
                     <IconBadge icon={OIcon} />
                     <h3 className="text-base font-bold">{o.title}</h3>
-                    <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
+                    <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep">
                       تفاصيل الخدمة
                       <ArrowLeft className="size-4" aria-hidden />
                     </span>

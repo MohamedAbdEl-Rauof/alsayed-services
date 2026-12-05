@@ -15,6 +15,7 @@
   --color-brand-tint: #eaf2ff;
   --color-accent: #ff7a1a;
   --color-accent-deep: #e0610a;
+  --color-danger: #c81e1e;
   --color-hairline: #e6eaf0;
 
   /* Typography — IBM Plex Sans Arabic (body/UI) + Tajawal (display) */
@@ -123,6 +124,27 @@
   }
   to {
     opacity: 1;
+  }
+}
+
+/* Floating WhatsApp button: enter once, then gentle breathing */
+@keyframes fab-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fab-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
   }
 }
 

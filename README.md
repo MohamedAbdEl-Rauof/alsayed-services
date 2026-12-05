@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# مؤسسة السيد للخدمات الفنية — Marketing Website
 
-## Getting Started
+موقع تسويقي عربي (RTL) لمؤسسة خدمات فنية في مكة المكرمة وجدة (دهانات، سيراميك، جبس بورد،
+كهرباء، سباكة، عزل، ترميمات، تركيبات). مبني على Next.js 15 + Tailwind v4 + Framer Motion.
 
-First, run the development server:
+## Stack
+- **Next.js 15** (App Router, TypeScript strict)
+- **Tailwind CSS v4** (CSS-first tokens in `app/globals.css`)
+- **Framer Motion** (scroll reveals, hero parallax, micro-interactions)
+- **Radix UI** primitives (accordion, dialog) + **lucide-react** icons
+- `next/font` (Tajawal + IBM Plex Sans Arabic), `next/image` (local photos + blur)
 
+## Development
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev          # http://localhost:3000
+pnpm build        # production build (must stay green)
+pnpm start        # serve the production build
+pnpm lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Images
+```bash
+pnpm images       # download placeholder photos into /public (see public/README.md)
+pnpm blur         # regenerate blurDataURL map (lib/placeholders.ts)
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing content (no CMS)
+All copy lives as typed objects in `content/`:
+- `site.ts` — brand name, tagline, **phone numbers**, hours, cities, map pin (single source of truth)
+- `services.ts` — 8 services (titles, descriptions, bullets) → power the grid + `/services/[slug]` pages
+- `districts.ts` — coverage chips · `faq.ts` · `testimonials.ts` · `gallery.ts`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+WhatsApp links are built by `lib/waLink.ts` from the primary number in `site.ts`.
 
-## Learn More
+## Structure
+- `app/` — layout (fonts, RTL, LocalBusiness JSON-LD), home page, `services/[slug]`,
+  `api/lead`, `opengraph-image`, `sitemap`, `robots`
+- `components/layout` — Header, Footer, WhatsAppFab, Container, Section
+- `components/home` — the page sections · `components/ui` — Button, Card, BeforeAfter, etc.
 
-To learn more about Next.js, take a look at the following resources:
+## What's stubbed (hand-off checklist)
+- **Lead delivery** — `app/api/lead/route.ts` validates + logs only. Wire to WhatsApp Business
+  API / email / CRM (see the `TODO`).
+- **Photos** — Unsplash placeholders; replace per `public/README.md`.
+- **Reviews** — sample testimonials + `aggregateRating` placeholder in `app/layout.tsx`.
+- **Social links** — Instagram / TikTok are `#` in `content/site.ts`.
+- **Map pin** — Mecca–Jeddah midpoint placeholder (`site.mapQuery`).
+- **Analytics** — `lib/analytics.ts` is a stub; wire a provider.
+- **Domain** — update `site.url` for correct canonical / sitemap / OG URLs.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy
+Target: Vercel. Static home + service pages (SSG), `/api/lead` runs on-demand.

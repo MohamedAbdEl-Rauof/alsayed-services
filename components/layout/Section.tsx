@@ -30,7 +30,7 @@ export function SectionHeader({
             align === "center" && "justify-center"
           )}
         >
-          <span className="text-sm font-semibold tracking-wide text-brand">
+          <span className="text-sm font-semibold tracking-wide text-brand-deep">
             {eyebrow}
           </span>
           <span className="edge-rule w-10" aria-hidden />

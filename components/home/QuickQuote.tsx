@@ -12,7 +12,7 @@ const quickSlugs = ["painting", "tiling", "gypsum", "renovation"] as const;
 
 export function QuickQuote() {
   return (
-    <section aria-label="عروض أسعار سريعة" className="relative -mt-8 pb-4">
+    <section aria-label="عروض أسعار سريعة" className="relative pt-8 pb-2 sm:pt-10">
       <Container>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {quickSlugs.map((slug, i) => {
@@ -30,7 +30,7 @@ export function QuickQuote() {
                     href={waLink(s.title)}
                     target="_blank"
                     rel="noopener"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-deep transition-colors hover:text-accent"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep transition-colors hover:text-brand"
                   >
                     اطلب عرض سعر
                     <ArrowLeft className="size-4" aria-hidden />

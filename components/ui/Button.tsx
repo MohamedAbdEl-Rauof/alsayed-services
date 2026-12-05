@@ -8,14 +8,15 @@ const buttonVariants = cva(
     variants: {
       variant: {
         // Orange — reserved strictly for Call / WhatsApp / Submit CTAs.
+        // Dark ink text keeps the vivid brand orange while meeting AA contrast.
         primary:
-          "bg-accent text-white shadow-soft hover:bg-accent-deep focus-visible:outline-accent",
+          "bg-accent text-ink shadow-soft hover:bg-accent-deep focus-visible:outline-accent-deep",
         // Ghost-blue outline — secondary actions (e.g. call).
         secondary:
-          "border border-brand/35 text-brand bg-white hover:border-brand hover:bg-brand-tint focus-visible:outline-brand",
+          "border border-brand/40 text-brand-deep bg-white hover:border-brand hover:bg-brand-tint focus-visible:outline-brand",
         // Solid blue — low-priority confirm where orange would over-signal.
         brand:
-          "bg-brand text-white hover:bg-brand-deep focus-visible:outline-brand",
+          "bg-brand-deep text-white hover:bg-brand-deep/90 focus-visible:outline-brand",
         link: "text-brand underline-offset-4 hover:underline px-0 h-auto focus-visible:outline-brand",
       },
       size: {

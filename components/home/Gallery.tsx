@@ -41,7 +41,7 @@ export function Gallery() {
             className={cn(
               "cursor-pointer rounded-full px-4 py-2 text-sm font-semibold transition-colors",
               filter === f.key
-                ? "bg-brand text-white"
+                ? "bg-brand-deep text-white"
                 : "border border-hairline bg-white text-ink-soft hover:border-brand/40 hover:text-ink"
             )}
           >

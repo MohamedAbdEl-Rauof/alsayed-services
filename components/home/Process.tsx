@@ -61,7 +61,7 @@ export function Process() {
                 )}
                 <div className="relative z-10 grid size-14 shrink-0 place-items-center rounded-full border border-hairline bg-white text-brand shadow-soft-sm">
                   <Icon className="size-6" strokeWidth={1.75} aria-hidden />
-                  <span className="nums absolute -bottom-2 -left-1 rounded-full bg-brand px-1.5 py-0.5 text-[11px] font-bold text-white">
+                  <span className="nums absolute -bottom-2 -left-1 rounded-full bg-brand-deep px-1.5 py-0.5 text-[11px] font-bold text-white">
                     {s.num}
                   </span>
                 </div>

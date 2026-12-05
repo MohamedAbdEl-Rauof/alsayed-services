@@ -35,7 +35,7 @@ export function Services() {
                 </div>
                 <Link
                   href={`/services/${s.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-colors hover:text-brand-deep"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep transition-colors hover:text-brand"
                 >
                   تفاصيل الخدمة
                   <ArrowLeft className="size-4" aria-hidden />

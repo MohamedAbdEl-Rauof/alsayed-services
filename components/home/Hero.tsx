@@ -72,7 +72,7 @@ export function Hero() {
               className="text-balance text-4xl leading-[1.15] sm:text-5xl"
             >
               كل احتياجات منزلك من دهانات وترميمات…{" "}
-              <span className="text-brand">تحت سقف واحد</span>
+              <span className="text-brand-deep">تحت سقف واحد</span>
             </motion.h1>
 
             <motion.p
