@@ -57,6 +57,38 @@ function BreadcrumbJsonLd({ title, slug }: { title: string; slug: string }) {
   );
 }
 
+function ServiceJsonLd({
+  title,
+  description,
+  slug,
+}: {
+  title: string;
+  description: string;
+  slug: string;
+}) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: title,
+    name: title,
+    description,
+    url: `${site.url}/services/${slug}`,
+    provider: {
+      "@type": "HomeAndConstructionBusiness",
+      name: site.name,
+      url: site.url,
+      telephone: [site.phones.primary.tel, site.phones.secondary.tel],
+    },
+    areaServed: site.citiesEn.map((c) => ({ "@type": "City", name: c })),
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
 export default async function ServicePage({
   params,
 }: {
@@ -72,6 +104,7 @@ export default async function ServicePage({
   return (
     <>
       <BreadcrumbJsonLd title={s.title} slug={s.slug} />
+      <ServiceJsonLd title={s.title} description={s.description} slug={s.slug} />
 
       <section className="bg-gradient-to-b from-brand-tint/50 to-bg">
         <Container className="py-12 lg:py-16">

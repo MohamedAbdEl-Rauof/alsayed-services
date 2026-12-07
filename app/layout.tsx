@@ -73,11 +73,6 @@ function LocalBusinessJsonLd() {
       addressCountry: "SA",
       addressRegion: "مكة المكرمة",
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "127",
-    },
   };
   return (
     <script

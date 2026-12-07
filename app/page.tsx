@@ -5,6 +5,7 @@ import { WhyUs } from "@/components/home/WhyUs";
 import { Process } from "@/components/home/Process";
 import { Coverage } from "@/components/home/Coverage";
 import { Gallery } from "@/components/home/Gallery";
+import { Projects } from "@/components/home/Projects";
 import { Testimonials } from "@/components/home/Testimonials";
 import { Faq } from "@/components/home/Faq";
 import { Contact } from "@/components/home/Contact";
@@ -20,6 +21,7 @@ export default function HomePage() {
       <Process />
       <Coverage />
       <Gallery />
+      <Projects />
       <Testimonials />
       <Faq />
       <Contact />
