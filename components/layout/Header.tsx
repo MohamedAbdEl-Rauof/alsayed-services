@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import * as Dialog from "@radix-ui/react-dialog";
 import { Menu, X, Phone, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { Container } from "./Container";
@@ -29,12 +30,6 @@ export function Header() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   return (
@@ -91,46 +86,62 @@ export function Header() {
             >
               <Phone className="size-5" aria-hidden />
             </a>
-            <button
-              type="button"
-              aria-label={open ? "إغلاق القائمة" : "فتح القائمة"}
-              aria-expanded={open}
-              onClick={() => setOpen((v) => !v)}
-              className="inline-flex size-11 items-center justify-center rounded-xl border border-hairline text-ink"
-            >
-              {open ? <X className="size-5" /> : <Menu className="size-5" />}
-            </button>
+            {/* Mobile menu: a drawer that slides in from the side (the right,
+                where an Arabic page starts). Radix Dialog gives it a focus
+                trap, Escape/overlay to close, and background scroll lock. */}
+            <Dialog.Root open={open} onOpenChange={setOpen}>
+              <Dialog.Trigger asChild>
+                <button
+                  type="button"
+                  aria-label="فتح القائمة"
+                  className="inline-flex size-11 cursor-pointer items-center justify-center rounded-xl border border-hairline text-ink"
+                >
+                  <Menu className="size-5" aria-hidden />
+                </button>
+              </Dialog.Trigger>
+              <Dialog.Portal>
+                <Dialog.Overlay className="fixed inset-0 z-[90] bg-ink/50 backdrop-blur-sm data-[state=closed]:animate-[fade-out_200ms_ease-in_forwards] data-[state=open]:animate-[fade-in_200ms_ease-out] lg:hidden" />
+                <Dialog.Content
+                  aria-describedby={undefined}
+                  className="fixed inset-y-0 right-0 z-[91] flex w-[82vw] max-w-xs flex-col bg-white shadow-soft focus:outline-none data-[state=closed]:animate-[drawer-out_200ms_ease-in_forwards] data-[state=open]:animate-[drawer-in_260ms_cubic-bezier(0.22,1,0.36,1)] lg:hidden"
+                >
+                  <div className="flex h-16 shrink-0 items-center justify-between border-b border-hairline px-5">
+                    <Dialog.Title className="text-base font-bold">القائمة</Dialog.Title>
+                    <Dialog.Close
+                      aria-label="إغلاق القائمة"
+                      className="inline-flex size-11 cursor-pointer items-center justify-center rounded-xl border border-hairline text-ink"
+                    >
+                      <X className="size-5" aria-hidden />
+                    </Dialog.Close>
+                  </div>
+
+                  <nav className="flex flex-1 flex-col overflow-y-auto px-3 py-3" aria-label="التنقل">
+                    {navLinks.map((l) => (
+                      <Link
+                        key={l.href}
+                        href={l.href}
+                        onClick={() => setOpen(false)}
+                        className="rounded-lg px-3 py-3.5 text-base font-medium text-ink-soft hover:bg-surface hover:text-ink"
+                      >
+                        {l.label}
+                      </Link>
+                    ))}
+                  </nav>
+
+                  <div className="grid shrink-0 gap-3 border-t border-hairline p-5">
+                    <Button href={waLink()} variant="primary" target="_blank" rel="noopener">
+                      <MessageCircle aria-hidden /> واتساب
+                    </Button>
+                    <Button href={telSecondary} variant="secondary">
+                      <Phone aria-hidden /> اتصال
+                    </Button>
+                  </div>
+                </Dialog.Content>
+              </Dialog.Portal>
+            </Dialog.Root>
           </div>
         </div>
       </Container>
-
-      {/* Mobile panel */}
-      {open && (
-        <div className="border-t border-hairline bg-white lg:hidden">
-          <Container>
-            <nav className="flex flex-col py-3" aria-label="التنقل">
-              {navLinks.map((l) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="rounded-lg px-2 py-3 text-base font-medium text-ink-soft hover:bg-surface hover:text-ink"
-                >
-                  {l.label}
-                </Link>
-              ))}
-              <div className="mt-2 grid grid-cols-2 gap-3 pb-4 pt-2">
-                <Button href={telSecondary} variant="secondary">
-                  <Phone aria-hidden /> اتصال
-                </Button>
-                <Button href={waLink()} variant="primary" target="_blank" rel="noopener">
-                  <MessageCircle aria-hidden /> واتساب
-                </Button>
-              </div>
-            </nav>
-          </Container>
-        </div>
-      )}
     </header>
   );
 }

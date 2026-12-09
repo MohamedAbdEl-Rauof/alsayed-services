@@ -12,9 +12,11 @@ export function Footer() {
   return (
     <footer className="border-t border-hairline bg-surface">
       <Container>
-        <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Phones: brand on its own row, then الخدمات and المدن side by side,
+            then contact on its own row. Two even columns from sm, four from lg. */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-4 lg:gap-x-10">
           {/* Brand blurb */}
-          <div className="lg:col-span-1">
+          <div className="col-span-2 sm:col-span-1">
             <Logo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-soft">
               {site.tagline}. فريق واحد تثق فيه يتكفّل بكل شغل بيتك في مكة وجدة،
@@ -63,34 +65,40 @@ export function Footer() {
             </ul>
           </nav>
 
-          {/* Contact */}
-          <div>
+          {/* Contact. On phones the two numbers sit side by side, each with its
+              call / WhatsApp buttons underneath; from sm they stack as rows. */}
+          <div className="col-span-2 sm:col-span-1">
             <h3 className="text-sm font-bold text-ink">تواصل</h3>
-            <ul className="mt-4 space-y-2 text-sm text-ink-soft">
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 text-sm text-ink-soft sm:grid-cols-1 sm:gap-y-2">
               {[
                 { display: site.phones.primary.display, tel: telPrimary, wa: waLink() },
                 { display: site.phones.secondary.display, tel: telSecondary, wa: waLinkSecondary() },
               ].map((n) => (
-                <li key={n.display} className="flex items-center gap-2">
-                  <span className="nums me-1" dir="ltr">
+                <li
+                  key={n.display}
+                  className="flex flex-col items-start gap-2 sm:flex-row sm:items-center"
+                >
+                  <span className="nums sm:me-1" dir="ltr">
                     {n.display}
                   </span>
-                  <a
-                    href={n.tel}
-                    aria-label={`اتصال ${n.display}`}
-                    className="inline-flex size-10 items-center justify-center rounded-xl border border-hairline bg-white text-brand transition-colors hover:border-brand/40"
-                  >
-                    <Phone className="size-5" aria-hidden />
-                  </a>
-                  <a
-                    href={n.wa}
-                    target="_blank"
-                    rel="noopener"
-                    aria-label={`واتساب ${n.display}`}
-                    className="inline-flex size-10 items-center justify-center rounded-xl border border-hairline bg-white text-brand transition-colors hover:border-brand/40"
-                  >
-                    <MessageCircle className="size-5" aria-hidden />
-                  </a>
+                  <span className="flex items-center gap-2">
+                    <a
+                      href={n.tel}
+                      aria-label={`اتصال ${n.display}`}
+                      className="inline-flex size-10 items-center justify-center rounded-xl border border-hairline bg-white text-brand transition-colors hover:border-brand/40"
+                    >
+                      <Phone className="size-5" aria-hidden />
+                    </a>
+                    <a
+                      href={n.wa}
+                      target="_blank"
+                      rel="noopener"
+                      aria-label={`واتساب ${n.display}`}
+                      className="inline-flex size-10 items-center justify-center rounded-xl border border-hairline bg-white text-brand transition-colors hover:border-brand/40"
+                    >
+                      <MessageCircle className="size-5" aria-hidden />
+                    </a>
+                  </span>
                 </li>
               ))}
             </ul>
