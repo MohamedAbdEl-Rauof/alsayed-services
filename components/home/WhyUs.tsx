@@ -31,7 +31,7 @@ export function WhyUs() {
   return (
     <Section
       surface
-      eyebrow="ليش نحن"
+      eyebrow="ليش تختارنا"
       title="راحة بال من أول اتصال"
       subtitle="نجمع بين جودة الصنعة وأمانة التعامل عشان تطمّن على بيتك."
     >

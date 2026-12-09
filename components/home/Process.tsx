@@ -33,7 +33,7 @@ const steps: { num: string; title: string; body: string; icon: LucideIcon }[] = 
 export function Process() {
   return (
     <Section
-      eyebrow="كيف نعمل"
+      eyebrow="كيف نشتغل"
       title="أربع خطوات بسيطة ونبدأ"
       subtitle="طريقة واضحة من أول رسالة لين تسليم الشغل، بدون تعقيد."
     >

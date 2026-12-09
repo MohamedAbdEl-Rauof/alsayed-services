@@ -17,7 +17,7 @@ export function Footer() {
           <div className="lg:col-span-1">
             <Logo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-soft">
-              {site.tagline}. فريق واحد موثوق يتولى كل خدمات منزلك في مكة المكرمة وجدة،
+              {site.tagline}. فريق واحد تثق فيه يتكفّل بكل شغل بيتك في مكة وجدة،
               بمعاينة مجانية وأسعار واضحة.
             </p>
             <div className="mt-5 flex items-center gap-3">
@@ -66,30 +66,30 @@ export function Footer() {
           {/* Contact */}
           <div>
             <h3 className="text-sm font-bold text-ink">تواصل</h3>
-            <ul className="mt-4 space-y-3 text-sm text-ink-soft">
+            <ul className="mt-4 space-y-2 text-sm text-ink-soft">
               {[
                 { display: site.phones.primary.display, tel: telPrimary, wa: waLink() },
                 { display: site.phones.secondary.display, tel: telSecondary, wa: waLinkSecondary() },
               ].map((n) => (
-                <li key={n.display} className="flex items-center gap-3">
-                  <span className="nums" dir="ltr">
+                <li key={n.display} className="flex items-center gap-2">
+                  <span className="nums me-1" dir="ltr">
                     {n.display}
                   </span>
                   <a
                     href={n.tel}
                     aria-label={`اتصال ${n.display}`}
-                    className="text-brand transition-colors hover:text-brand-deep"
+                    className="inline-flex size-10 items-center justify-center rounded-xl border border-hairline bg-white text-brand transition-colors hover:border-brand/40"
                   >
-                    <Phone className="size-4" aria-hidden />
+                    <Phone className="size-5" aria-hidden />
                   </a>
                   <a
                     href={n.wa}
                     target="_blank"
                     rel="noopener"
                     aria-label={`واتساب ${n.display}`}
-                    className="text-brand transition-colors hover:text-brand-deep"
+                    className="inline-flex size-10 items-center justify-center rounded-xl border border-hairline bg-white text-brand transition-colors hover:border-brand/40"
                   >
-                    <MessageCircle className="size-4" aria-hidden />
+                    <MessageCircle className="size-5" aria-hidden />
                   </a>
                 </li>
               ))}
