@@ -26,11 +26,31 @@ export async function generateMetadata({
   const { slug } = await params;
   const s = servicesBySlug[slug];
   if (!s) return {};
+  const path = `/services/${s.slug}`;
+  const title = `${s.title} | ${site.name}`;
+  // A page-level `openGraph`/`twitter` object replaces the root layout's one
+  // wholesale (it is not merged), so everything a link preview needs — image,
+  // URL, site name, locale — has to be repeated here.
+  const image = { url: "/opengraph-image.png", width: 1200, height: 630, alt: site.name };
   return {
     title: s.title,
     description: s.description,
-    alternates: { canonical: `/services/${s.slug}` },
-    openGraph: { title: `${s.title} | ${site.name}`, description: s.description },
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      locale: "ar_SA",
+      siteName: site.name,
+      url: path,
+      title,
+      description: s.description,
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: s.description,
+      images: [image],
+    },
   };
 }
 
