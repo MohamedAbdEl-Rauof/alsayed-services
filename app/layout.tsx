@@ -94,6 +94,16 @@ export default function RootLayout({
         >
           تخطَّ إلى المحتوى
         </a>
+        {/* Scroll reveals start hidden and are shown by script. Without
+            JavaScript, show everything instead of leaving the page blank. */}
+        <noscript>
+          <style
+            dangerouslySetInnerHTML={{
+              __html:
+                '[style*="opacity:0"]{opacity:1!important;transform:none!important}',
+            }}
+          />
+        </noscript>
         <LocalBusinessJsonLd />
         <Header />
         <main id="main">{children}</main>

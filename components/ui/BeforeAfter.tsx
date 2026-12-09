@@ -34,6 +34,8 @@ export function BeforeAfter({
   const [pos, setPos] = useState(55);
   const [active, setActive] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  // Where the current press started, and whether it has become a slider drag.
+  const press = useRef<{ x: number; y: number; dragging: boolean } | null>(null);
 
   const setFromClientX = useCallback((clientX: number) => {
     const el = ref.current;
@@ -45,13 +47,38 @@ export function BeforeAfter({
 
   useEffect(() => {
     if (!active) return;
-    const move = (e: PointerEvent) => setFromClientX(e.clientX);
-    const up = () => setActive(false);
+    const move = (e: PointerEvent) => {
+      const p = press.current;
+      if (!p) return;
+      if (!p.dragging) {
+        // A finger only takes over the slider once it clearly moves sideways;
+        // an up/down swipe is left to the browser so the page keeps scrolling.
+        const dx = Math.abs(e.clientX - p.x);
+        const dy = Math.abs(e.clientY - p.y);
+        if (dx < 6 || dx <= dy) return;
+        p.dragging = true;
+      }
+      setFromClientX(e.clientX);
+    };
+    const up = (e: PointerEvent) => {
+      const p = press.current;
+      // A tap (no drag, barely moved) jumps the divider to that point.
+      if (p && !p.dragging && Math.abs(e.clientY - p.y) < 6) setFromClientX(e.clientX);
+      press.current = null;
+      setActive(false);
+    };
+    // The browser cancels the pointer when it starts scrolling the page.
+    const cancel = () => {
+      press.current = null;
+      setActive(false);
+    };
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", cancel);
     return () => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", cancel);
     };
   }, [active, setFromClientX]);
 
@@ -69,10 +96,13 @@ export function BeforeAfter({
         "group relative select-none overflow-hidden rounded-2xl shadow-soft",
         className
       )}
-      style={{ aspectRatio: String(ratio), touchAction: "none" }}
+      // pan-y: vertical swipes scroll the page, horizontal ones reach the slider.
+      style={{ aspectRatio: String(ratio), touchAction: "pan-y" }}
       onPointerDown={(e) => {
+        const mouse = e.pointerType !== "touch";
+        press.current = { x: e.clientX, y: e.clientY, dragging: mouse };
         setActive(true);
-        setFromClientX(e.clientX);
+        if (mouse) setFromClientX(e.clientX);
       }}
     >
       {/* AFTER (base) */}
@@ -129,6 +159,11 @@ export function BeforeAfter({
         onKeyDown={onKey}
         onPointerDown={(e) => {
           e.stopPropagation();
+          press.current = {
+            x: e.clientX,
+            y: e.clientY,
+            dragging: e.pointerType !== "touch",
+          };
           setActive(true);
         }}
         className="absolute top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-brand bg-white text-brand shadow-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Menu, X, Phone, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { Container } from "./Container";
@@ -8,13 +9,15 @@ import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import { waLink, telSecondary } from "@/lib/waLink";
 
+// Absolute to the home page: the header is shared with the service pages,
+// where a bare "#services" would point at an anchor that does not exist.
 const navLinks = [
-  { href: "#services", label: "الخدمات" },
-  { href: "#coverage", label: "المدن" },
-  { href: "#gallery", label: "أعمالنا" },
-  { href: "#testimonials", label: "آراء العملاء" },
-  { href: "#faq", label: "الأسئلة" },
-  { href: "#contact", label: "تواصل" },
+  { href: "/#services", label: "الخدمات" },
+  { href: "/#coverage", label: "المدن" },
+  { href: "/#gallery", label: "أعمالنا" },
+  { href: "/#testimonials", label: "آراء العملاء" },
+  { href: "/#faq", label: "الأسئلة" },
+  { href: "/#contact", label: "تواصل" },
 ];
 
 export function Header() {
@@ -46,20 +49,20 @@ export function Header() {
       <Container>
         <div className="flex h-16 items-center justify-between gap-4 lg:h-20">
           {/* Logo (right in RTL) */}
-          <a href="#main" className="flex items-center" aria-label="الصفحة الرئيسية">
+          <Link href="/" className="flex items-center" aria-label="الصفحة الرئيسية">
             <Logo />
-          </a>
+          </Link>
 
           {/* Desktop nav */}
           <nav className="hidden items-center gap-7 lg:flex" aria-label="التنقل الرئيسي">
             {navLinks.map((l) => (
-              <a
+              <Link
                 key={l.href}
                 href={l.href}
                 className="text-[15px] font-medium text-ink-soft transition-colors hover:text-ink"
               >
                 {l.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -107,14 +110,14 @@ export function Header() {
           <Container>
             <nav className="flex flex-col py-3" aria-label="التنقل">
               {navLinks.map((l) => (
-                <a
+                <Link
                   key={l.href}
                   href={l.href}
                   onClick={() => setOpen(false)}
                   className="rounded-lg px-2 py-3 text-base font-medium text-ink-soft hover:bg-surface hover:text-ink"
                 >
                   {l.label}
-                </a>
+                </Link>
               ))}
               <div className="mt-2 grid grid-cols-2 gap-3 pb-4 pt-2">
                 <Button href={telSecondary} variant="secondary">

@@ -109,7 +109,17 @@ export function Gallery() {
       <Dialog.Root open={!!open} onOpenChange={(v) => !v && setOpen(null)}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[100] bg-ink/70 backdrop-blur-sm data-[state=open]:animate-[fade-in_200ms_ease]" />
-          <Dialog.Content className="fixed left-1/2 top-1/2 z-[101] w-[92vw] max-w-3xl -translate-x-1/2 -translate-y-1/2 focus:outline-none">
+          {/* Width is capped by the viewport height too (via the photo's ratio),
+              so a tall portrait photo never runs off a short laptop screen and
+              the close button above the frame stays on screen. */}
+          <Dialog.Content
+            className="fixed left-1/2 top-1/2 z-[101] -translate-x-1/2 -translate-y-1/2 focus:outline-none"
+            style={{
+              width: open
+                ? `min(92vw, 48rem, calc((100dvh - 7rem) * ${(open.w / open.h).toFixed(4)}))`
+                : undefined,
+            }}
+          >
             <Dialog.Title className="sr-only">{open?.alt ?? "صورة العمل"}</Dialog.Title>
             <Dialog.Close
               className="absolute -top-12 left-0 inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-white/90 text-ink"
